@@ -122,7 +122,7 @@ def make_remarks(video, prev_views_original, exec_time_jst):
 
     # 5) 1万回越え（前回 <1万 & 今回 >=1万 & 投稿後10日以内）
     elapsed_days = (exec_date_jst - published_jst).days
-    within_10_days = 0 <= elapsed_days <= 10
+    within_10_days = 0 <= elapsed_days <= 11
 
     if prev_views_original is not None and within_10_days:
         if (prev_views_original < 10000) and (current_views >= 10000):
