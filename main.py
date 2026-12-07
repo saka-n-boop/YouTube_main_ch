@@ -111,6 +111,7 @@ def make_remarks(video, prev_views_original, exec_time_jst):
     exec_dt = date_parser.parse(exec_time_jst)
     JST = timezone(timedelta(hours=9))
     exec_dt = exec_dt.astimezone(JST)
+    exec_date_jst = exec_dt.date()
     day_before = (exec_dt - timedelta(days=1)).date()
 
     published_jst_str = convert_to_japan_time(video['published_at'])
@@ -119,8 +120,11 @@ def make_remarks(video, prev_views_original, exec_time_jst):
     if published_jst == day_before:
         return "最新投稿"
 
-    # 5) 1万回越え（前回 <1万 & 今回 >=1万）
-    if prev_views_original is not None:
+    # 5) 1万回越え（前回 <1万 & 今回 >=1万 & 投稿後10日以内）
+    elapsed_days = (exec_date_jst - published_jst).days
+    within_10_days = 0 <= elapsed_days <= 10
+
+    if prev_views_original is not None and within_10_days:
         if (prev_views_original < 10000) and (current_views >= 10000):
             return "1万回越え"
 
